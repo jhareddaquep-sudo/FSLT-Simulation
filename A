@@ -1,0 +1,181 @@
+import math
+from dataclasses import dataclass
+
+R_GAS = 8.314462618  # J/(mol*K)
+
+
+@dataclass
+class ProcessResult:
+    process: str
+    Q_J: float
+    W_J: float
+    dU_J: float
+    dS_sys_J_K: float
+    first_law_residual_J: float
+
+
+def simulate_ideal_gas_process(
+    process: str,
+    n_moles: float,
+    T1_K: float,
+    V1_m3: float,
+    V2_m3: float | None = None,
+    T2_K: float | None = None,
+    gamma: float = 1.4,  # e.g., diatomic ideal gas (Cp/Cv = 7/5)
+) -> ProcessResult:
+    """
+    Simulates a quasi-static ideal gas process using MIT 16.Unified sign conventions:
+      - Q > 0: heat added to system
+      - W > 0: work done by system
+      - First Law: dU = Q - W
+    """
+    Cv = R_GAS / (gamma - 1.0)
+    Cp = gamma * Cv
+    P1 = n_moles * R_GAS * T1_K / V1_m3
+
+    proc = process.lower().strip()
+
+    if proc == "isothermal":
+        if V2_m3 is None or V2_m3 <= 0:
+            raise ValueError("Isothermal process requires positive V2_m3.")
+        T2 = T1_K
+        dU = 0.0
+        W = n_moles * R_GAS * T1_K * math.log(V2_m3 / V1_m3)
+        Q = W  # Since dU = 0
+        dS_sys = n_moles * R_GAS * math.log(V2_m3 / V1_m3)
+
+    elif proc == "isochoric":
+        if T2_K is None or T2_K <= 0:
+            raise ValueError("Isochoric process requires positive T2_K.")
+        W = 0.0
+        dU = n_moles * Cv * (T2_K - T1_K)
+        Q = dU
+        dS_sys = n_moles * Cv * math.log(T2_K / T1_K)
+
+    elif proc == "isobaric":
+        # Specify either V2_m3 or T2_K
+        if V2_m3 is not None:
+            if V2_m3 <= 0:
+                raise ValueError("V2_m3 must be positive.")
+            T2 = T1_K * (V2_m3 / V1_m3)
+        elif T2_K is not None:
+            if T2_K <= 0:
+                raise ValueError("T2_K must be positive.")
+            T2 = T2_K
+            V2_m3 = V1_m3 * (T2 / T1_K)
+        else:
+            raise ValueError("Isobaric process requires V2_m3 or T2_K.")
+
+        W = P1 * (V2_m3 - V1_m3)
+        dU = n_moles * Cv * (T2 - T1_K)
+        Q = n_moles * Cp * (T2 - T1_K)
+        dS_sys = n_moles * Cp * math.log(T2 / T1_K)
+
+    elif proc in ("adiabatic", "isentropic"):
+        if V2_m3 is not None:
+            if V2_m3 <= 0:
+                raise ValueError("V2_m3 must be positive.")
+            T2 = T1_K * ((V1_m3 / V2_m3) ** (gamma - 1.0))
+        elif T2_K is not None:
+            if T2_K <= 0:
+                raise ValueError("T2_K must be positive.")
+            T2 = T2_K
+            V2_m3 = V1_m3 * ((T1_K / T2) ** (1.0 / (gamma - 1.0)))
+        else:
+            raise ValueError("Adiabatic process requires V2_m3 or T2_K.")
+
+        Q = 0.0
+        dU = n_moles * Cv * (T2 - T1_K)
+        W = -dU  # Since Q = 0, W = -dU
+        dS_sys = 0.0  # Reversible adiabatic
+
+    else:
+        raise ValueError(f"Unsupported process '{process}'.")
+
+    # Verify First Law closure: dU - (Q - W) should be ~0
+    residual = dU - (Q - W)
+    return ProcessResult(
+        process=proc,
+        Q_J=Q,
+        W_J=W,
+        dU_J=dU,
+        dS_sys_J_K=dS_sys,
+        first_law_residual_J=residual,
+    )
+
+
+def simulate_heat_engine(
+    TH_K: float,
+    TC_K: float,
+    QH_in_J: float,
+    reported_efficiency: float | None = None,
+) -> dict:
+    """
+    Evaluates a heat engine operating between hot reservoir TH_K and cold reservoir TC_K
+    against the Second Law (Carnot limit and entropy generation dS_gen >= 0).
+    """
+    if TH_K <= 0 or TC_K <= 0 or TH_K <= TC_K:
+        raise ValueError("Require 0 < TC_K < TH_K for a standard heat engine.")
+    if QH_in_J <= 0:
+        raise ValueError("QH_in_J must be positive.")
+
+    eta_carnot = 1.0 - (TC_K / TH_K)
+    max_work_J = eta_carnot * QH_in_J
+
+    # Default to 75% of Carnot efficiency if no efficiency is supplied
+    eta_actual = eta_carnot * 0.75 if reported_efficiency is None else reported_efficiency
+
+    W_actual_J = eta_actual * QH_in_J
+    # First Law over a full cycle (dU_cycle = 0): QH = W + QC => QC = QH - W
+    QC_rejected_J = QH_in_J - W_actual_J
+
+    # Entropy change of reservoirs (assuming constant-temperature reservoirs):
+    # dS_hot = -QH / TH, dS_cold = +QC / TC
+    dS_hot = -QH_in_J / TH_K
+    dS_cold = QC_rejected_J / TC_K
+    dS_gen = dS_hot + dS_cold
+    lost_work_J = TC_K * dS_gen
+
+    second_law_satisfied = (dS_gen >= -1e-12) and (eta_actual <= eta_carnot + 1e-12)
+
+    return {
+        "eta_carnot": eta_carnot,
+        "eta_actual": eta_actual,
+        "max_work_J": max_work_J,
+        "W_actual_J": W_actual_J,
+        "QC_rejected_J": QC_rejected_J,
+        "dS_gen_J_K": dS_gen,
+        "lost_work_J": lost_work_J,
+        "second_law_satisfied": second_law_satisfied,
+    }
+
+
+if __name__ == "__main__":
+    print("=== FIRST LAW: IDEAL GAS PROCESSES (1.0 mol, T1=300 K, V1=0.02 m^3, gamma=1.4) ===")
+    cases = [
+        simulate_ideal_gas_process("isothermal", n_moles=1.0, T1_K=300.0, V1_m3=0.02, V2_m3=0.04),
+        simulate_ideal_gas_process("isobaric", n_moles=1.0, T1_K=300.0, V1_m3=0.02, V2_m3=0.04),
+        simulate_ideal_gas_process("isochoric", n_moles=1.0, T1_K=300.0, V1_m3=0.02, T2_K=450.0),
+        simulate_ideal_gas_process("adiabatic", n_moles=1.0, T1_K=300.0, V1_m3=0.02, V2_m3=0.04),
+    ]
+    for r in cases:
+        print(
+            f"{r.process:11s} | Q={r.Q_J:8.2f} J | W={r.W_J:8.2f} J | "
+            f"dU={r.dU_J:8.2f} J | dS_sys={r.dS_sys_J_K:6.3f} J/K | err={r.first_law_residual_J:.1e}"
+        )
+
+    print("\n=== SECOND LAW: HEAT ENGINE CHECK (TH=600 K, TC=300 K, QH=2000 J) ===")
+    engine = simulate_heat_engine(TH_K=600.0, TC_K=300.0, QH_in_J=2000.0)
+    print(f"Carnot Efficiency Limit : {engine['eta_carnot']*100:.1f}% (Max Work = {engine['max_work_J']:.1f} J)")
+    print(f"Simulated Efficiency    : {engine['eta_actual']*100:.1f}% (Work Out = {engine['W_actual_J']:.1f} J)")
+    print(f"Heat Rejected (QC)      : {engine['QC_rejected_J']:.1f} J")
+    print(f"Entropy Generated (dS)  : {engine['dS_gen_J_K']:.3f} J/K")
+    print(f"Lost Work (TC * dS_gen) : {engine['lost_work_J']:.1f} J")
+    print(f"Second Law Satisfied    : {engine['second_law_satisfied']}")
+
+    print("\n=== SECOND LAW VIOLATION TEST (Claimed efficiency = 65% > 50% Carnot) ===")
+    invalid_engine = simulate_heat_engine(TH_K=600.0, TC_K=300.0, QH_in_J=2000.0, reported_efficiency=0.65)
+    print(
+        f"dS_gen={invalid_engine['dS_gen_J_K']:.3f} J/K | "
+        f"Second Law Satisfied={invalid_engine['second_law_satisfied']}"
+    )
