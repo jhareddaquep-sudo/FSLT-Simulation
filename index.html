@@ -1,124 +1,136 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Heat Transfer Lab</title>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Heat Transfer Lab</title>
 <style>
-:root{--bg:#f4f5f8;--pn:#fff;--tx:#1b1f27;--mu:#667085;--ln:#d5d9e0;--ac:#d9480f;--b2:#1c7ed6;--fl:rgba(120,130,150,.12);--pi:rgba(217,72,15,.22);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--pn:#181c24;--tx:#e8ebf0;--mu:#97a0b0;--ln:#2d333f;--ac:#ff8a4c;--b2:#5aa9ff;--fl:rgba(150,160,180,.1);--pi:rgba(255,138,76,.25);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1218;--pn:#181c24;--tx:#e8ebf0;--mu:#97a0b0;--ln:#2d333f;--ac:#ff8a4c;--b2:#5aa9ff;--fl:rgba(150,160,180,.1);--pi:rgba(255,138,76,.25);color-scheme:dark}
-html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--ln);background:var(--pn)}
-h1{font-size:18px;margin:0}.sub{color:var(--mu);font-size:12px}
-.grp{display:flex;gap:4px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:3px}
-button{font:inherit;border:0;background:none;color:var(--tx);padding:6px 12px;border-radius:8px;cursor:pointer}
-button.on{background:var(--ac);color:#fff}button.act{border:1px solid var(--ln);background:var(--pn)}
-main{padding:14px;max-width:1150px;margin:auto}.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
-@media(max-width:800px){.wrap{grid-template-columns:1fr}}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:12px}
-canvas{width:100%;display:block;touch-action:none}#c1,#c2{height:420px}#c3,#c4{height:160px}
-label{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-top:8px}label b{color:var(--tx)}
-input[type=range]{width:100%;accent-color:var(--ac)}input:disabled{opacity:.35}
-select{width:100%;font:inherit;padding:7px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx)}
-table{width:100%;border-collapse:collapse;font-size:13px}td{padding:3px 0;border-bottom:1px solid var(--ln)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.eq{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--bg);border-radius:8px;padding:8px;margin-top:8px}
-.hint{font-size:12px;color:var(--mu);margin-top:6px}.hide{display:none}
+:root{--bg:#eef0f5;--pn:#fff;--tx:#161b26;--mu:#697386;--ln:#dde1ea;--ac:#e8590c;--b2:#1c7ed6;--sf:#f5f6fa;--sh:0 1px 2px rgba(20,30,60,.06),0 6px 20px rgba(20,30,60,.05);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0f15;--pn:#161a23;--tx:#e9ecf2;--mu:#98a1b3;--ln:#272d3a;--ac:#ff8a4c;--b2:#5aa9ff;--sf:#1d222d;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0f15;--pn:#161a23;--tx:#e9ecf2;--mu:#98a1b3;--ln:#272d3a;--ac:#ff8a4c;--b2:#5aa9ff;--sf:#1d222d;--sh:none;color-scheme:dark}
+html,body{margin:0}body{background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--pn);border-bottom:1px solid var(--ln)}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff922b,#e03131);display:grid;place-items:center;font-size:18px}
+h1{font-size:16px;margin:0}.sub{color:var(--mu);font-size:11.5px}
+.grp{display:flex;gap:3px;background:var(--sf);border:1px solid var(--ln);border-radius:11px;padding:3px}
+button{font:inherit;border:0;background:none;color:var(--tx);padding:6px 13px;border-radius:8px;cursor:pointer;transition:.15s}
+button.on{background:var(--ac);color:#fff;box-shadow:0 2px 8px rgba(232,89,12,.35)}button.act{border:1px solid var(--ln);background:var(--sf)}button.act:hover{border-color:var(--ac)}button.go{background:var(--b2);color:#fff}
+main{padding:16px;max-width:1200px;margin:auto}.wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:var(--sh)}
+h3{margin:0 0 8px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mu)}
+.stage{position:relative;border-radius:12px;background:radial-gradient(ellipse at 50% 100%,var(--sf),transparent 70%)}
+canvas{width:100%;display:block;touch-action:none}#c1,#c2{height:100%}#c3,#c4{height:150px}
+body{background:radial-gradient(ellipse at 30% 0%,#171d2b,#0c0f15 60%) fixed}
+*{scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
+@media(min-width:821px){.wrap{height:calc(100dvh - 112px)}.wrap>div{height:100%;min-height:0;overflow-y:auto;padding-right:4px}.wrap>.col{display:flex;flex-direction:column;overflow:hidden}.col>.card:first-child{flex:1;display:flex;flex-direction:column;min-height:0}.col>.card:first-child .stage{flex:1;min-height:200px}.col>.card:not(:first-child){flex:none}}
+@media(max-width:820px){header{position:static}.wrap{height:auto}.col{position:sticky;top:0;z-index:4;background:var(--bg);padding-bottom:2px}.col .stage{height:36vh}.col>.card:not(:first-child),.col .hint{display:none}}
+.chip{position:absolute;top:10px;padding:4px 10px;border-radius:99px;background:var(--pn);border:1px solid var(--ln);font-size:12px;font-variant-numeric:tabular-nums}
+label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu);margin-top:10px}label b{color:var(--tx)}
+input[type=range]{width:100%;accent-color:var(--ac)}input:disabled{opacity:.3}
+input[type=number]{width:70px;font:inherit;padding:5px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tx)}
+select{width:100%;font:inherit;padding:8px;border-radius:9px;border:1px solid var(--ln);background:var(--sf);color:var(--tx)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tile{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 11px}
+.tile small{color:var(--mu);font-size:11px;display:block}.tile b{font-size:18px;font-variant-numeric:tabular-nums}.tile.w{grid-column:span 2}
+.eq{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--sf);border-left:3px solid var(--ac);border-radius:8px;padding:8px 10px;margin-top:10px}
+.row{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;align-items:center}.hint{font-size:11.5px;color:var(--mu);margin-top:8px}.hide{display:none}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td{padding:4px 0;border-bottom:1px solid var(--ln)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 </style></head><body>
-<header><div><h1>Interactive Model on Heat Transfer</h1><div class="sub">Sensible heat · Latent heat · Gas behavior · First Law · Kinetic Theory</div></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><div class="grp"><button id="tg" class="on">Gas Laws &amp; Processes</button><button id="tp">Phase Change</button></div>
-<div class="grp"><button id="d2">2D</button><button id="d3" class="on">3D</button></div></div></header>
+<header><div class="brand"><div class="logo">🔥</div><div><h1>Heat Transfer Lab</h1><div class="sub">Sensible heat · Latent heat · Gas behavior · First Law</div></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><div class="grp"><button id="tg" class="on">Gas Laws &amp; Processes</button><button id="tp">Phase Change</button></div><div class="grp"><button id="d2">2D</button><button id="d3" class="on">3D</button></div></div></header>
 <main>
-<section id="gas" class="wrap"><div><div class="card"><canvas id="c1"></canvas><div class="hint">3D: drag to rotate. Particle speed ∝ √T; color = temperature.</div></div></div>
-<div><div class="card"><select id="mode"><optgroup label="Gas Laws"><option value="boyle">Boyle’s Law (T, n constant)</option><option value="charles">Charles’s Law (P, n constant)</option><option value="gay">Gay-Lussac’s Law (V, n constant)</option><option value="avo">Avogadro’s Law (P, T constant)</option><option value="comb">Combined / Ideal Gas Law</option></optgroup><optgroup label="Thermodynamic Processes"><option value="iso">Isothermal (ΔT = 0)</option><option value="isob">Isobaric (ΔP = 0)</option><option value="isoc">Isochoric (ΔV = 0)</option><option value="adia">Adiabatic (Q = 0)</option></optgroup></select>
-<div class="eq" id="eq"></div>
+<section id="gas" class="wrap"><div class="col"><div class="card"><div class="stage"><canvas id="c1"></canvas><span class="chip" style="left:10px" id="hb"></span><span class="chip" style="right:10px" id="ck"></span></div><div class="hint">The vessel is flexible: it inflates or shrinks with volume, walls change color with temperature, and a glow shows heat flowing in (orange) or out (blue). 3D: drag to rotate.</div></div>
+<div class="card"><h3>P–V diagram</h3><canvas id="c3"></canvas></div></div>
+<div><div class="card"><h3>Law / process</h3><select id="mode"><optgroup label="Gas Laws"><option value="boyle">Boyle’s Law (T, n constant)</option><option value="charles">Charles’s Law (P, n constant)</option><option value="gay">Gay-Lussac’s Law (V, n constant)</option><option value="avo">Avogadro’s Law (P, T constant)</option><option value="comb">Combined / Ideal Gas Law</option></optgroup><optgroup label="Thermodynamic Processes"><option value="iso">Isothermal (ΔT = 0)</option><option value="isob">Isobaric (ΔP = 0)</option><option value="isoc">Isochoric (ΔV = 0)</option><option value="adia">Adiabatic (Q = 0)</option></optgroup></select><div class="eq" id="eq"></div>
 <label>Temperature <b id="vT"></b></label><input id="sT" type="range" min="100" max="1000" step="1">
 <label>Volume <b id="vV"></b></label><input id="sV" type="range" min="2" max="60" step="0.1">
-<label>Amount of gas <b id="vn"></b></label><input id="sn" type="range" min="0.5" max="5" step="0.5">
-<div style="margin-top:10px"><button class="act" id="rs">Reset</button></div><div class="hint">Only the driving variable is adjustable; the others respond to the law. Monatomic gas: Cᵥ = 3R/2, γ = 5/3.</div></div>
-<div class="card"><table id="ro"></table></div><div class="card"><div class="sub">P–V diagram (path)</div><canvas id="c3"></canvas></div></div></section>
+<label>Amount of gas <b id="vn"></b></label><input id="sn" type="range" min="0.5" max="5" step="0.5"></div>
+<div class="card"><h3>Time interval</h3><label><span id="tl">Target</span> <b id="vt"></b></label><input id="tgt" type="range" step="0.1">
+<label>Duration <b id="vd"></b></label><input id="dur" type="range" min="1" max="30" step="1" value="10">
+<div class="row"><button class="act go" id="run">▶ Run</button><button class="act" id="rs">Reset</button></div><div class="hint">The driving variable moves smoothly to the target over the chosen duration; Q, W, ΔU and average heat rate are tracked over time.</div></div>
+<div class="card"><h3>Readouts</h3><div class="tiles" id="ro"></div></div></div></section>
 
-<section id="ph" class="wrap hide"><div><div class="card"><canvas id="c2"></canvas><div class="hint">Lattice vibration (solid) → free-flowing (liquid) → fast, space-filling (gas).</div></div><div class="card"><div class="sub">Heating curve (T vs. heat added)</div><canvas id="c4"></canvas></div></div>
-<div><div class="card"><select id="mat"></select>
+<section id="ph" class="wrap hide"><div class="col"><div class="card"><div class="stage"><canvas id="c2"></canvas><span class="chip" style="left:10px" id="pb"></span><span class="chip" style="right:10px" id="pk"></span></div><div class="hint">Lattice expands as it warms, melts into a liquid pool, then boils into a gas. Hot metals glow. 3D: drag to rotate.</div></div>
+<div class="card"><h3>Heating curve</h3><canvas id="c4"></canvas></div></div>
+<div><div class="card"><h3>Material &amp; heater</h3><select id="mat"></select>
 <label>Mass <b id="vm"></b></label><input id="mass" type="range" min="10" max="500" step="10" value="100">
+<label>Heater power <b id="vp"></b></label><input id="pw" type="range" min="100" max="5000" step="100" value="500">
+<label>Time warp <b id="vw"></b></label><input id="wp" type="range" min="1" max="200" step="1" value="30">
 <label>Heat added <b id="vq"></b></label><input id="sq" type="range" min="0" max="1000" value="0">
-<label>Heating speed <b id="vs"></b></label><input id="spd" type="range" min="0.5" max="4" step="0.5" value="1">
-<div style="margin-top:10px;display:flex;gap:6px"><button class="act" id="pl">▶ Heat</button><button class="act" id="pr">Reset</button></div>
-<div class="eq">Sensible: Q = m·c·ΔT<br>Latent: Q = m·L (T constant)<br>First Law: ΔU = Q − W</div></div>
-<div class="card"><table id="pro"></table></div><div class="card"><div class="sub">Energy per stage</div><table id="pst"></table><div class="hint">Approximate textbook values at 1 atm; gas-phase c uses monatomic estimates for metals.</div></div></div></section>
+<div class="row"><button class="act go" id="pl">▶ Heat</button><button class="act" id="pr">Reset</button></div></div>
+<div class="card"><h3>Time interval</h3><div class="row" style="margin-top:0">Run heater for Δt = <input id="dt" type="number" min="1" value="60"> s <button class="act" id="st">Step +Δt</button></div><div class="hint">Adds Q = P·Δt of heat in one jump, so you can compare the time each stage takes.</div></div>
+<div class="card"><h3>Readouts</h3><div class="tiles" id="pro"></div><table id="pst" style="margin-top:10px"></table><div class="hint">Q = mcΔT (sensible), Q = mL (latent), ΔU = Q − W. Approximate textbook values at 1 atm.</div></div></div></section>
 </main>
 <script>
-const $=i=>document.getElementById(i),R=8.314,dpr=window.devicePixelRatio||1,css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $=i=>document.getElementById(i),R=8.314,dpr=window.devicePixelRatio||1,css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim(),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 let dim=3,ry=.7,rx=.4,drag=0,tab='gas';
 function fit(c){const w=c.clientWidth;if(!w)return 0;const W=Math.round(w*dpr),H=Math.round(c.clientHeight*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}return 1}
-function mk(c,Hh){const w=c.clientWidth,h=c.clientHeight,s=Math.min(w/3.6,h/(Hh+.8));
- const P=p=>{const x=p[0],y=p[1]-Hh/2,z=p[2];if(dim==2)return[w/2+x*s,h/2-y*s,1];
-  const a=x*Math.cos(ry)+z*Math.sin(ry),b=-x*Math.sin(ry)+z*Math.cos(ry),y2=y*Math.cos(rx)-b*Math.sin(rx),z2=y*Math.sin(rx)+b*Math.cos(rx),f=7/(7-z2);
-  return[w/2+a*s*f,h/2-y2*s*f,f]};P.s=s;return P}
-function scene(c,Hh,ps,rad,lid){const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,c.clientWidth,c.clientHeight);
- const P=mk(c,Hh),K=[[-1,0,-1],[1,0,-1],[1,0,1],[-1,0,1]],lo=K.map(k=>P(k)),hi=K.map(k=>P([k[0],Hh,k[2]]));
- g.lineWidth=1.5;g.strokeStyle=css('--mu');const poly=(a,f)=>{g.beginPath();a.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();if(f)g.fill();g.stroke()},ln=(a,b)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()};
- g.fillStyle=css('--fl');poly(lo,1);if(dim==3)for(let i=0;i<4;i++)ln(lo[i],hi[i]);else{ln(lo[0],hi[0]);ln(lo[1],hi[1])}
- const q=ps.map(p=>({s:P(p),c:p[3]})).sort((a,b)=>a.s[2]-b.s[2]);
- for(const o of q){g.fillStyle=o.c;g.beginPath();g.arc(o.s[0],o.s[1],Math.max(1.5,rad*P.s*o.s[2]),0,6.283);g.fill()}
- if(lid){g.fillStyle=css('--pi');g.strokeStyle=css('--ac');g.lineWidth=dim==2?5:2;poly(hi,1)}else{g.strokeStyle=css('--mu');g.lineWidth=1.5;poly(hi,0)}}
+function mk(c,ext){const w=c.clientWidth,h=c.clientHeight,s=Math.min(w/4.2,h/(ext+.9)),P=p=>{const x=p[0],y=p[1]-ext/2,z=p[2];if(dim==2)return[w/2+x*s,h/2-y*s,1];
+ const a=x*Math.cos(ry)+z*Math.sin(ry),b=-x*Math.sin(ry)+z*Math.cos(ry),y2=y*Math.cos(rx)-b*Math.sin(rx),z2=y*Math.sin(rx)+b*Math.cos(rx),f=7/(7-z2);return[w/2+a*s*f,h/2-y2*s*f,f]};P.s=s;return P}
+function scene(c,ext,hw,H,ps,rad,o){const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,c.clientWidth,c.clientHeight);const P=mk(c,ext),K=[[-hw,0,-hw],[hw,0,-hw],[hw,0,hw],[-hw,0,hw]],lo=K.map(k=>P(k)),hi=K.map(k=>P([k[0],H,k[2]]));
+ if(Math.abs(o.glow)>.02){const b=P([0,0,0]),r=P.s*2.6,gr=g.createRadialGradient(b[0],b[1],4,b[0],b[1],r),a=Math.abs(o.glow)*.7;gr.addColorStop(0,o.glow>0?`rgba(255,120,30,${a})`:`rgba(60,140,255,${a})`);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,c.clientWidth,c.clientHeight)}
+ const poly=(a,f)=>{g.beginPath();a.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();if(f)g.fill();g.stroke()};
+ g.lineWidth=1.6;g.strokeStyle=o.wall;g.fillStyle=o.fill;poly(lo,1);for(let i=0;i<4;i++)poly([lo[i],lo[(i+1)%4],hi[(i+1)%4],hi[i]],1);
+ const q=ps.map(p=>({s:P(p),c:p[3]})).sort((a,b)=>a.s[2]-b.s[2]);for(const t of q){g.fillStyle=t.c;g.beginPath();g.arc(t.s[0],t.s[1],Math.max(1.6,rad*P.s*t.s[2]),0,6.283);g.fill()}
+ if(o.lid){g.fillStyle='rgba(232,89,12,.22)';g.strokeStyle=css('--ac');g.lineWidth=dim==2?5:2.2;poly(hi,1)}else{g.lineWidth=1.6;g.strokeStyle=o.wall;poly(hi,0)}}
 const rd=()=>{const a=Math.random()*6.283,b=Math.random()*2-1,r=Math.sqrt(1-b*b);return[r*Math.cos(a),b,r*Math.sin(a)]};
-function bounce(p,H){for(const[k,d,lim]of[['x','dx',1],['z','dz',1],['y','dy',H]]){if(p[k]>lim){p[k]=lim;p[d]=-Math.abs(p[d])}const lo=k=='y'?0:-1;if(p[k]<lo){p[k]=lo;p[d]=Math.abs(p[d])}}}
+function bounce(p,H,hw){for(const[k,d,u,l]of[['x','dx',hw,-hw],['z','dz',hw,-hw],['y','dy',H,0]]){if(p[k]>u){p[k]=u;p[d]=-Math.abs(p[d])}if(p[k]<l){p[k]=l;p[d]=Math.abs(p[d])}}}
+const fmt=s=>{s=Math.round(s);return s>=3600?(s/3600).toFixed(1)+' h':Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'},tile=(a,b,w)=>`<div class="tile${w?' w':''}"><small>${a}</small><b>${b}</b></div>`;
 /* ---------- GAS ---------- */
-const modes={boyle:{d:'V',p:'iso',e:'P₁V₁ = P₂V₂  (T, n constant)'},charles:{d:'T',p:'isob',e:'V₁/T₁ = V₂/T₂  (P, n constant)'},gay:{d:'T',p:'isoc',e:'P₁/T₁ = P₂/T₂  (V, n constant)'},avo:{d:'n',p:0,e:'V₁/n₁ = V₂/n₂  (P, T constant)'},comb:{d:'*',p:0,e:'PV = nRT  →  P₁V₁/(n₁T₁) = P₂V₂/(n₂T₂)'},
- iso:{d:'V',p:'iso',e:'ΔU = 0 → Q = W = nRT ln(V₂/V₁)'},isob:{d:'T',p:'isob',e:'W = PΔV, ΔU = nCᵥΔT, Q = nCₚΔT'},isoc:{d:'T',p:'isoc',e:'W = 0 → Q = ΔU = nCᵥΔT'},adia:{d:'V',p:'adia',e:'Q = 0 → ΔU = −W;  TV^(γ−1) = const'}};
-let mode='boyle',S,E,hist,gp=[];const hh=V=>.4+(V-2)/58*2.6;
-function reset(){S={n:1,T:300,V:10};E={Q:0,W:0,U:0};hist=[[10,R*300/10]];const m=modes[mode];$('eq').textContent=m.e;
- for(const k of['T','V','n'])$('s'+k).disabled=!(m.d==k||m.d=='*');syncN();ui()}
-function syncN(){const N=Math.round(S.n*20);while(gp.length<N){const d=rd();gp.push({x:Math.random()*2-1,y:Math.random()*hh(S.V),z:Math.random()*2-1,dx:d[0],dy:d[1],dz:d[2],m:.6+Math.random()*.8})}gp.length=N}
+const modes={boyle:{d:'V',p:'iso',e:'P₁V₁ = P₂V₂  (T, n constant)'},charles:{d:'T',p:'isob',e:'V₁/T₁ = V₂/T₂  (P, n constant)'},gay:{d:'T',p:'isoc',e:'P₁/T₁ = P₂/T₂  (V, n constant)'},avo:{d:'n',p:0,e:'V₁/n₁ = V₂/n₂  (P, T constant)'},comb:{d:'*',p:0,e:'PV = nRT → P₁V₁/(n₁T₁) = P₂V₂/(n₂T₂)'},
+ iso:{d:'V',p:'iso',e:'ΔU = 0 → Q = W = nRT ln(V₂/V₁)'},isob:{d:'T',p:'isob',e:'W = PΔV, ΔU = nCᵥΔT, Q = nCₚΔT'},isoc:{d:'T',p:'isoc',e:'W = 0 → Q = ΔU = nCᵥΔT'},adia:{d:'V',p:'adia',e:'Q = 0 → ΔU = −W;  TV^(γ−1) = const (γ = 5/3)'}};
+const RG={T:[100,1000,'Temperature (K)'],V:[2,60,'Volume (L)'],n:[.5,5,'Amount (mol)']};
+let mode='boyle',S,E,hist,gp=[],gs={s:1,g:0,lq:0},run=null;
+const dv=()=>{const d=modes[mode].d;return d=='*'?'T':d};
+function reset(){S={n:1,T:300,V:10};E={Q:0,W:0,U:0};run=null;gs.lq=0;hist=[[10,R*30]];const m=modes[mode],k=dv(),r=RG[k];$('eq').textContent=m.e;
+ for(const x of['T','V','n'])$('s'+x).disabled=!(m.d==x||m.d=='*');$('tgt').min=r[0];$('tgt').max=r[1];$('tgt').value=k=='T'?600:k=='V'?(mode=='adia'?3:25):3;$('tl').textContent='Target '+r[2];$('run').textContent='▶ Run';syncN();ui()}
+function syncN(){const N=Math.round(S.n*20);while(gp.length<N){const d=rd();gp.push({x:(Math.random()*2-1)*.8,y:Math.random()*1.5,z:(Math.random()*2-1)*.8,dx:d[0],dy:d[1],dz:d[2],m:.6+Math.random()*.8})}gp.length=N}
 function change(k,val){const m=modes[mode],{n,T,V}=S,P=n*R*T/V;let q=0,w=0,u=0;
- if(m.p=='iso'){w=n*R*T*Math.log(val/V);q=w;S.V=val}
- else if(m.p=='isob'){const V2=V*val/T;w=P*(V2-V);u=1.5*n*R*(val-T);q=u+w;S.T=val;S.V=V2}
- else if(m.p=='isoc'){u=1.5*n*R*(val-T);q=u;S.T=val}
- else if(m.p=='adia'){const T2=T*Math.pow(V/val,2/3);u=1.5*n*R*(T2-T);w=-u;S.T=T2;S.V=val}
+ if(m.p=='iso'){w=n*R*T*Math.log(val/V);q=w;S.V=val}else if(m.p=='isob'){const V2=V*val/T;w=P*(V2-V);u=1.5*n*R*(val-T);q=u+w;S.T=val;S.V=V2}
+ else if(m.p=='isoc'){u=1.5*n*R*(val-T);q=u;S.T=val}else if(m.p=='adia'){const T2=T*Math.pow(V/val,2/3);u=1.5*n*R*(T2-T);w=-u;S.T=T2;S.V=val}
  else if(mode=='avo'){S.V=V*val/n;S.n=val}else S[k]=val;
- E.Q+=q;E.W+=w;E.U+=u;hist.push([S.V,S.n*R*S.T/S.V]);if(hist.length>500)hist.shift();syncN();ui()}
-for(const k of['T','V','n'])$('s'+k).oninput=e=>{const m=modes[mode];if(m.d==k||m.d=='*')change(k,+e.target.value)};
-function ui(){const{n,T,V}=S,P=n*R*T/V,m=modes[mode];$('sT').value=T;$('sV').value=V;$('sn').value=n;$('vT').textContent=T.toFixed(0)+' K ('+(T-273.15).toFixed(0)+' °C)';$('vV').textContent=V.toFixed(1)+' L';$('vn').textContent=n.toFixed(1)+' mol';
- const f=x=>m.p?x.toFixed(0)+' J':'—';
- $('ro').innerHTML=`<tr><td>Pressure P</td><td>${P.toFixed(1)} kPa</td></tr><tr><td>PV / nT (= R)</td><td>${(P*V/n/T).toFixed(3)}</td></tr><tr><td>Particles</td><td>${gp.length}</td></tr><tr><td>Mean KE = 3kT/2</td><td>${(1.5*1.381e-23*T*1e21).toFixed(2)} ×10⁻²¹ J</td></tr><tr><td>Heat added Q</td><td>${f(E.Q)}</td></tr><tr><td>Work by gas W</td><td>${f(E.W)}</td></tr><tr><td>ΔU = Q − W</td><td>${f(E.U)}</td></tr>`}
-function stepGas(dt){const H=hh(S.V),v=.09*Math.sqrt(S.T);for(const p of gp){const s=v*p.m*dt;p.x+=p.dx*s;p.y+=p.dy*s;p.z+=p.dz*s;bounce(p,H)}}
-function drawGas(){const t=Math.min(1,Math.max(0,(S.T-100)/900)),col=`hsl(${220-220*t},85%,55%)`;scene($('c1'),3,gp.map(p=>[p.x,p.y,p.z,col]),.06,1,0);
- /* piston drawn at current height */}
+ E.Q+=q;E.W+=w;E.U+=u;hist.push([S.V,S.n*R*S.T/S.V]);if(hist.length>600)hist.shift();syncN()}
+for(const k of['T','V','n'])$('s'+k).oninput=e=>{const m=modes[mode];if(m.d==k||m.d=='*'){run=null;$('run').textContent='▶ Run';change(k,+e.target.value);ui()}};
+function ui(){const{n,T,V}=S,P=n*R*T/V,m=modes[mode],f=x=>m.p?x.toFixed(0)+' J':'—',t=run?run.t:0;$('sT').value=T;$('sV').value=V;$('sn').value=n;
+ $('vT').textContent=T.toFixed(0)+' K · '+(T-273.15).toFixed(0)+' °C';$('vV').textContent=V.toFixed(1)+' L';$('vn').textContent=n.toFixed(1)+' mol';$('vt').textContent=(+$('tgt').value).toFixed(1);$('vd').textContent=$('dur').value+' s';$('ck').textContent='t = '+t.toFixed(1)+' s';
+ $('ro').innerHTML=tile('Pressure',P.toFixed(1)+' kPa')+tile('PV / nT (= R)',(P*V/n/T).toFixed(3))+tile('Heat Q',f(E.Q))+tile('Work by gas W',f(E.W))+tile('ΔU = Q − W',f(E.U))+tile('Avg heat rate',m.p&&t>0?(E.Q/t).toFixed(1)+' W':'—')}
+$('tgt').oninput=ui;$('dur').oninput=ui;
+$('run').onclick=()=>{if(run&&run.on){run.on=0;$('run').textContent='▶ Resume';return}if(run&&run.t<run.dur){run.on=1;$('run').textContent='❚❚ Pause';return}const k=dv();run={k,from:S[k],to:+$('tgt').value,dur:+$('dur').value,t:0,on:1};$('run').textContent='❚❚ Pause'};
+$('rs').onclick=reset;$('mode').onchange=e=>{mode=e.target.value;reset()};
+function frameGas(dt){if(run&&run.on){run.t+=dt;const f=cl(run.t/run.dur);change(run.k,run.from+(run.to-run.from)*f);if(f>=1){run.on=0;$('run').textContent='▶ Run'}ui()}
+ gs.s+=(Math.cbrt(S.V/10)-gs.s)*Math.min(1,dt*7);const hw=.9*gs.s,H=1.8*gs.s,qr=(E.Q-gs.lq)/Math.max(dt,.001);gs.lq=E.Q;gs.g+=(cl(qr/(run?Math.max(40,Math.abs(E.Q)/Math.max(run.t,1)*4):300),-1,1)-gs.g)*Math.min(1,dt*5);
+ const v=.09*Math.sqrt(S.T);for(const p of gp){const s=v*p.m*dt;p.x+=p.dx*s;p.y+=p.dy*s;p.z+=p.dz*s;bounce(p,H,hw)}
+ const hue=220-220*cl((S.T-100)/900),col=`hsl(${hue},85%,55%)`;scene($('c1'),3.7,hw,H,gp.map(p=>[p.x,p.y,p.z,col]),.06,{lid:1,glow:gs.g,fill:`hsla(${hue},85%,55%,.07)`,wall:`hsla(${hue},80%,50%,.85)`});
+ $('hb').textContent=gs.g>.08?'🔥 Heat flowing in':gs.g<-.08?'❄ Heat flowing out':'No net heat flow'}
 function pv(){const c=$('c3');if(!fit(c))return;const g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
- const xm=Math.max(...hist.map(a=>a[0]))*1.1,ym=Math.max(...hist.map(a=>a[1]))*1.1,X=v=>34+v/xm*(w-44),Y=v=>h-16-v/ym*(h-26);
- g.strokeStyle=css('--mu');g.beginPath();g.moveTo(34,6);g.lineTo(34,h-16);g.lineTo(w-6,h-16);g.stroke();g.fillStyle=css('--mu');g.font='11px system-ui';g.fillText('P (kPa)',2,12);g.fillText('V (L)',w-34,h-3);
- g.strokeStyle=css('--b2');g.lineWidth=2;g.beginPath();hist.forEach((a,i)=>i?g.lineTo(X(a[0]),Y(a[1])):g.moveTo(X(a[0]),Y(a[1])));g.stroke();
- const l=hist[hist.length-1];g.fillStyle=css('--ac');g.beginPath();g.arc(X(l[0]),Y(l[1]),5,0,6.283);g.fill()}
+ const xm=Math.max(...hist.map(a=>a[0]))*1.1,ym=Math.max(...hist.map(a=>a[1]))*1.1,X=v=>36+v/xm*(w-46),Y=v=>h-16-v/ym*(h-26);
+ g.strokeStyle=css('--mu');g.lineWidth=1;g.beginPath();g.moveTo(36,6);g.lineTo(36,h-16);g.lineTo(w-6,h-16);g.stroke();g.fillStyle=css('--mu');g.font='11px system-ui';g.fillText('P (kPa)',2,12);g.fillText('V (L)',w-34,h-3);
+ g.strokeStyle=css('--b2');g.lineWidth=2;g.beginPath();hist.forEach((a,i)=>i?g.lineTo(X(a[0]),Y(a[1])):g.moveTo(X(a[0]),Y(a[1])));g.stroke();const l=hist[hist.length-1];g.fillStyle=css('--ac');g.beginPath();g.arc(X(l[0]),Y(l[1]),5,0,6.283);g.fill()}
 /* ---------- PHASE ---------- */
 const M=[['Water (H₂O)',273.15,373.15,2.09,4.186,2.01,334,2260,243.15,'#4aa3ff'],['Gold (Au)',1337,3129,.129,.149,.105,63.7,1648,293,'#e0b020'],['Iron (Fe)',1811,3134,.449,.82,.37,247,6090,293,'#8a8f98'],['Copper (Cu)',1358,2835,.385,.495,.33,205,4730,293,'#d2713a'],['Aluminum (Al)',933,2792,.897,1.18,.77,397,10500,293,'#b9c2cc'],['Silver (Ag)',1235,2435,.235,.3,.19,104.6,2360,293,'#cfd4da'],['Lead (Pb)',601,2022,.129,.14,.1,23,858,293,'#6f7a8a']].map(a=>({n:a[0],Tm:a[1],Tb:a[2],cs:a[3],cl:a[4],cg:a[5],Lf:a[6],Lv:a[7],T0:a[8],col:a[9]}));
 M.forEach((m,i)=>$('mat').add(new Option(m.n,i)));
-let mi=0,Qf=0,play=0,pp=[];const PH=['Solid','Melting (solid + liquid)','Liquid','Boiling (liquid + gas)','Gas'];
-for(let i=0;i<64;i++){const d=rd();pp.push({hx:(i%4-1.5)*.4,hy:.25+(((i/4)|0)%4)*.4,hz:((i/16|0)-1.5)*.4,x:0,y:0,z:0,dx:d[0],dy:d[1],dz:d[2],m:.6+Math.random()*.8,r:Math.random()});pp[i].x=pp[i].hx;pp[i].y=pp[i].hy;pp[i].z=pp[i].hz}
+let mi=0,Qf=0,play=0,phg=0,pp=[];const PH=['Solid','Melting','Liquid','Boiling','Gas'],mixc=(h,k)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return`rgb(${r+(255-r)*k|0},${g+(90-g)*k|0},${b+(30-b)*k|0})`};
+for(let i=0;i<64;i++){const d=rd(),o={hx:(i%4-1.5)*.4,hy:.25+(((i/4)|0)%4)*.4,hz:((i/16|0)-1.5)*.4,dx:d[0],dy:d[1],dz:d[2],m:.6+Math.random()*.8,r:Math.random()};o.x=o.hx;o.y=o.hy;o.z=o.hz;pp.push(o)}
 function segs(){const m=M[mi],g=+$('mass').value,Tg=m.Tb*1.3;return{m,g,Tg,s:[m.cs*g*(m.Tm-m.T0),m.Lf*g,m.cl*g*(m.Tb-m.Tm),m.Lv*g,m.cg*g*(Tg-m.Tb)]}}
-function info(Q){const{m,Tg,s}=segs(),T=[m.T0,m.Tm,m.Tm,m.Tb,m.Tb,Tg];let r=Q,sens=0,lat=0,res;
- for(let i=0;i<5;i++){const used=Math.min(s[i],Math.max(0,r));if(i%2)lat+=used;else sens+=used;if(!res&&(r<=s[i]||i==4)){const f=Math.min(1,Math.max(0,r/s[i]));res={i,f,T:T[i]+(T[i+1]-T[i])*f}}r-=s[i]}
- res.sens=sens;res.lat=lat;return res}
-function phUI(){const{m,g,s}=segs(),tot=s.reduce((a,b)=>a+b,0),Q=Qf*tot,r=info(Q);$('vm').textContent=g+' g';$('vq').textContent=(Q/1000).toFixed(1)+' kJ';$('vs').textContent=$('spd').value+'×';$('sq').value=Qf*1000;
- $('pro').innerHTML=`<tr><td>Phase</td><td>${PH[r.i]}${r.i%2?' ('+(r.f*100).toFixed(0)+'%)':''}</td></tr><tr><td>Temperature</td><td>${r.T.toFixed(1)} K / ${(r.T-273.15).toFixed(1)} °C</td></tr><tr><td>Total heat Q</td><td>${(Q/1000).toFixed(2)} kJ</td></tr><tr><td>Sensible (mcΔT)</td><td>${(r.sens/1000).toFixed(2)} kJ</td></tr><tr><td>Latent (mL)</td><td>${(r.lat/1000).toFixed(2)} kJ</td></tr><tr><td>Melts / boils at</td><td>${m.Tm.toFixed(0)} K / ${m.Tb.toFixed(0)} K</td></tr>`;
- $('pst').innerHTML=['Heat solid','Melt (Lf)','Heat liquid','Vaporize (Lv)','Heat gas'].map((n,i)=>`<tr><td>${n}</td><td>${(s[i]/1000).toFixed(2)} kJ</td></tr>`).join('')}
-function drawPh(dt){const{m,s,Tg}=segs(),tot=s.reduce((a,b)=>a+b,0),r=info(Qf*tot);
+function info(Q){const{m,Tg,s}=segs(),T=[m.T0,m.Tm,m.Tm,m.Tb,m.Tb,Tg];let r=Q,sens=0,lat=0,res;for(let i=0;i<5;i++){const u=Math.min(s[i],Math.max(0,r));if(i%2)lat+=u;else sens+=u;if(!res&&(r<=s[i]||i==4)){const f=cl(r/s[i]);res={i,f,T:T[i]+(T[i+1]-T[i])*f}}r-=s[i]}res.sens=sens;res.lat=lat;return res}
+function phUI(){const{m,g,s}=segs(),tot=s.reduce((a,b)=>a+b,0),Q=Qf*tot,r=info(Q),P=+$('pw').value;$('vm').textContent=g+' g';$('vp').textContent=P+' W';$('vw').textContent=$('wp').value+'×';$('vq').textContent=(Q/1000).toFixed(1)+' kJ';$('sq').value=Qf*1000;
+ $('pk').textContent='t = '+fmt(Q/P);$('pb').textContent=PH[r.i]+(r.i%2?' '+(r.f*100).toFixed(0)+'%':'');
+ $('pro').innerHTML=tile('Temperature',r.T.toFixed(0)+' K · '+(r.T-273.15).toFixed(0)+' °C',1)+tile('Total heat Q',(Q/1000).toFixed(2)+' kJ')+tile('Elapsed time',fmt(Q/P))+tile('Sensible mcΔT',(r.sens/1000).toFixed(2)+' kJ')+tile('Latent mL',(r.lat/1000).toFixed(2)+' kJ')+tile('Melts at',m.Tm.toFixed(0)+' K')+tile('Boils at',m.Tb.toFixed(0)+' K');
+ $('pst').innerHTML=['Heat solid','Melt (Lf)','Heat liquid','Vaporize (Lv)','Heat gas'].map((n,i)=>`<tr><td>${n}</td><td>${(s[i]/1000).toFixed(2)} kJ</td><td>${fmt(s[i]/P)}</td></tr>`).join('')}
+function framePh(dt){const{m,s,Tg}=segs(),tot=s.reduce((a,b)=>a+b,0),P=+$('pw').value;
+ if(play){Qf=Math.min(1,Qf+P*dt*$('wp').value/tot);if(Qf>=1){play=0;$('pl').textContent='▶ Heat'}phUI()}
+ phg+=((play?.35+.65*P/5000:0)-phg)*Math.min(1,dt*5);const r=info(Qf*tot),hot=.8*cl((r.T-700)/900),col=mixc(m.col,hot),e=1+.18*Math.min(1,r.T/m.Tm);
  for(const p of pp){const st=r.i==0?0:r.i==1?(p.r<r.f?1:0):r.i==2?1:r.i==3?(p.r<r.f?2:1):2;
-  if(!st){const a=.012+.05*Math.min(1,r.T/m.Tm),k=.25;p.x+=(p.hx+(Math.random()-.5)*a*2-p.x)*k;p.y+=(p.hy+(Math.random()-.5)*a*2-p.y)*k;p.z+=(p.hz+(Math.random()-.5)*a*2-p.z)*k}
-  else{const c=x=>Math.min(1,Math.max(0,x)),v=st==1?.5+1.2*c((r.T-m.Tm)/(m.Tb-m.Tm)):1.6+1.6*c((r.T-m.Tb)/(Tg-m.Tb)),sp=v*p.m*dt;p.x+=p.dx*sp;p.y+=p.dy*sp;p.z+=p.dz*sp;bounce(p,st==1?1.6:2.6)}}
- scene($('c2'),2.6,pp.map(p=>[p.x,p.y,p.z,m.col]),.085,0)}
+  if(!st){const a=.01+.05*Math.min(1,r.T/m.Tm);p.x+=(p.hx*e+(Math.random()-.5)*a*2-p.x)*.25;p.y+=(.1+(p.hy-.25)*e+.15+(Math.random()-.5)*a*2-p.y)*.25;p.z+=(p.hz*e+(Math.random()-.5)*a*2-p.z)*.25}
+  else{const v=st==1?.5+1.2*cl((r.T-m.Tm)/(m.Tb-m.Tm)):1.6+1.6*cl((r.T-m.Tb)/(Tg-m.Tb)),sp=v*p.m*dt;p.x+=p.dx*sp;p.y+=p.dy*sp;p.z+=p.dz*sp;bounce(p,st==1?1.5:2.6,1)}}
+ scene($('c2'),2.6,1,2.6,pp.map(p=>[p.x,p.y,p.z,col]),.085,{glow:phg,fill:'rgba(130,150,190,.07)',wall:css('--mu')})}
 function curve(){const c=$('c4');if(!fit(c))return;const g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,{m,s,Tg}=segs(),T=[m.T0,m.Tm,m.Tm,m.Tb,m.Tb,Tg],q=[0];s.forEach((x,i)=>q.push(q[i]+x));
- const X=v=>34+v/q[5]*(w-44),Y=v=>h-16-(v-m.T0)/(Tg-m.T0)*(h-26);g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
- g.strokeStyle=css('--mu');g.lineWidth=1;g.beginPath();g.moveTo(34,6);g.lineTo(34,h-16);g.lineTo(w-6,h-16);g.stroke();g.fillStyle=css('--mu');g.font='11px system-ui';g.fillText('T (K)',2,12);g.fillText('Q',w-14,h-3);
- g.strokeStyle=css('--b2');g.lineWidth=2;g.beginPath();q.forEach((v,i)=>i?g.lineTo(X(v),Y(T[i])):g.moveTo(X(v),Y(T[i])));g.stroke();
- const r=info(Qf*q[5]);g.fillStyle=css('--ac');g.beginPath();g.arc(X(Qf*q[5]),Y(r.T),5,0,6.283);g.fill()}
-$('mat').onchange=e=>{mi=+e.target.value;Qf=0;play=0;$('pl').textContent='▶ Heat';phUI()};
-$('mass').oninput=phUI;$('spd').oninput=phUI;$('sq').oninput=e=>{Qf=e.target.value/1000;phUI()};
-$('pl').onclick=()=>{if(Qf>=1)Qf=0;play=!play;$('pl').textContent=play?'❚❚ Pause':'▶ Heat'};$('pr').onclick=()=>{Qf=0;play=0;$('pl').textContent='▶ Heat';phUI()};
+ const X=v=>36+v/q[5]*(w-46),Y=v=>h-16-(v-m.T0)/(Tg-m.T0)*(h-26);g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);g.strokeStyle=css('--mu');g.lineWidth=1;g.beginPath();g.moveTo(36,6);g.lineTo(36,h-16);g.lineTo(w-6,h-16);g.stroke();g.fillStyle=css('--mu');g.font='11px system-ui';g.fillText('T (K)',2,12);g.fillText('Q',w-14,h-3);
+ g.strokeStyle=css('--b2');g.lineWidth=2;g.beginPath();q.forEach((v,i)=>i?g.lineTo(X(v),Y(T[i])):g.moveTo(X(v),Y(T[i])));g.stroke();const r=info(Qf*q[5]);g.fillStyle=css('--ac');g.beginPath();g.arc(X(Qf*q[5]),Y(r.T),5,0,6.283);g.fill()}
+const stop=()=>{play=0;$('pl').textContent='▶ Heat'};
+$('mat').onchange=e=>{mi=+e.target.value;Qf=0;stop();phUI()};for(const i of['mass','pw','wp'])$(i).oninput=phUI;$('sq').oninput=e=>{Qf=e.target.value/1000;phUI()};
+$('pl').onclick=()=>{if(Qf>=1)Qf=0;play=!play;$('pl').textContent=play?'❚❚ Pause':'▶ Heat'};$('pr').onclick=()=>{Qf=0;stop();phUI()};
+$('st').onclick=()=>{const tot=segs().s.reduce((a,b)=>a+b,0);Qf=Math.min(1,Qf+(+$('pw').value)*(+$('dt').value)/tot);phUI()};
 /* ---------- UI ---------- */
-$('mode').onchange=e=>{mode=e.target.value;reset()};$('rs').onclick=reset;
 const setDim=d=>{dim=d;$('d2').classList.toggle('on',d==2);$('d3').classList.toggle('on',d==3)};$('d2').onclick=()=>setDim(2);$('d3').onclick=()=>setDim(3);
 const setTab=t=>{tab=t;$('gas').classList.toggle('hide',t!='gas');$('ph').classList.toggle('hide',t!='ph');$('tg').classList.toggle('on',t=='gas');$('tp').classList.toggle('on',t=='ph')};$('tg').onclick=()=>setTab('gas');$('tp').onclick=()=>setTab('ph');
-let lx,ly;for(const id of['c1','c2']){const c=$(id);c.onpointerdown=e=>{drag=1;lx=e.clientX;ly=e.clientY;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag&&dim==3){ry+=(e.clientX-lx)*.01;rx=Math.max(-1.2,Math.min(1.2,rx+(e.clientY-ly)*.01))}lx=e.clientX;ly=e.clientY};c.onpointerup=()=>drag=0}
+let lx,ly;for(const id of['c1','c2']){const c=$(id);c.onpointerdown=e=>{drag=1;lx=e.clientX;ly=e.clientY;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag&&dim==3){ry+=(e.clientX-lx)*.01;rx=cl(rx+(e.clientY-ly)*.01,-1.2,1.2)}lx=e.clientX;ly=e.clientY};c.onpointerup=()=>drag=0}
 let last=performance.now();
-function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(dim==3&&!drag)ry+=dt*.2;
- if(tab=='gas'&&fit($('c1'))){stepGas(dt);drawGas();pv()}
- if(tab=='ph'&&fit($('c2'))){if(play){Qf+=dt*$('spd').value/20;if(Qf>=1){Qf=1;play=0;$('pl').textContent='▶ Heat'}phUI()}drawPh(dt);curve()}
- requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(dim==3&&!drag)ry+=dt*.2;if(tab=='gas'&&fit($('c1'))){frameGas(dt);pv()}if(tab=='ph'&&fit($('c2'))){framePh(dt);curve()}requestAnimationFrame(loop)}
 reset();phUI();requestAnimationFrame(loop);
 </script></body></html>
